@@ -4,6 +4,12 @@
 
 面向项目开发人员、不依赖内部docs/tools/tests的交付指南见 [README_DEVELOPER.md](README_DEVELOPER.md)。使用 `python tools/package_sdk.py --developer --minimal-stub` 生成含该指南及上层所用接口精简声明的开发交付包；包内指南文件名为README.md。
 
+## SDK_Package v0.1.2（2026-11-24）
+
+- 修复斜柜体查找挂具时，扫描末尾尚未闭合的挂具可能被漏掉的问题。
+- `model/tomls/ProcessConfig.toml` 新增 `max_jig_count`，默认值为 `5`，用于限制单个工件保留的挂具数量。旧配置缺少该项时使用默认值。
+- SDK Python 接口版本为 `1`。
+
 ## 内部一键交付
 
 双击根目录 `release_sdk.cmd`，或执行 `py -3.11 tools/release_sdk.py`。默认重新编译SDK，按精简规则打包，并自动解压核对哈希、二进制导入、公开报文、Windows子进程和部署自检。需要本机已安装Python3.11 x64、项目依赖、Nuitka及Visual Studio x64 C++工具链；不自动安装或升级环境。
