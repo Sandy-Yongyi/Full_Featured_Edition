@@ -4,6 +4,14 @@
 
 面向项目开发人员、不依赖内部docs/tools/tests的交付指南见 [README_DEVELOPER.md](README_DEVELOPER.md)。使用 `python tools/package_sdk.py --developer --minimal-stub` 生成含该指南及上层所用接口精简声明的开发交付包；包内指南文件名为README.md。
 
+## SDK v0.2.0（2026-11-25）
+
+- 在 `SystemConfig.toml` 通过 `down_lidar_ids` 配置底部激光，ID 对应 `LidarConfig.toml` 中的表名。
+- 单台底部激光每帧采集一次。统一原点模式按 `combined_*` 滤波，保留 `down` 方向。独立原点模式沿用同一个底部坐标系，按 `left_down_*` 和 `right_down_*` 分别滤波。两个窗口重叠时，同一个点可进入两路。
+- 实时逐帧数据按方向建帧、入队。左右底共用覆盖两组窗口的 X 轴分层范围，建帧、清空和补帧使用同一套分层。TXT 支持左右底文件，也能用当前窗口分流旧的 `down_*` 文件。
+- 每台激光上报近距离点数，9 个槽位按硬件 ID 排列，未配置的位置为 0。采样失败保留该槽最近一次有效点数，另行上报设备故障。PC 侧 PLC 通信进程使用 `radius_num` 判定遮挡，设备故障和断连优先。逐帧模式沿用安全回位和恢复握手。
+- `SDK_API_VERSION` 保持 `1`。`FrameQueueManager` 新增可选参数 `read_data_config` 和方法 `create_empty_frame_for_direction(direction)`。升级时成对更新 SDK 二进制、类型声明及开放控制代码，并将底部激光和过滤窗口配置合并到现场 TOML。
+
 ## SDK_Package v0.1.2（2026-11-24）
 
 - 修复斜柜体查找挂具时，扫描末尾尚未闭合的挂具可能被漏掉的问题。
