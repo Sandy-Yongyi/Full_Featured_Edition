@@ -4,6 +4,13 @@
 
 面向项目开发人员、不依赖内部docs/tools/tests的交付指南见 [README_DEVELOPER.md](README_DEVELOPER.md)。使用 `python tools/package_sdk.py --developer --minimal-stub` 生成含该指南及上层所用接口精简声明的开发交付包；包内指南文件名为README.md。
 
+## SDK v0.2.1（2026-11-27）
+
+- 在 `ReadDataConfig.toml` 的 `[queue_limits]` 中配置各队列的待处理包数。实时采集队列满时进入故障保护，TXT 回放保留最新的有限帧。
+- 修复 TXT 首帧和重连 FIFO 基准、连续空帧及迟到包对齐。实时逐帧采集每个正向 FIFO 仅采集一次，并清理已提交帧的点云缓存。
+- `SDK_API_VERSION` 保持 `1`。升级时一起更新 SDK 二进制、类型声明和开放控制代码，将 `[queue_limits]` 合并到现场配置。保留项目原有 PLC 报文、脉冲比例及完整轴状态日志。
+- 离线验收不连接现场设备。实时运行的长时间内存曲线仍需现场验证。
+
 ## SDK v0.2.0（2026-11-25）
 
 - 在 `SystemConfig.toml` 通过 `down_lidar_ids` 配置底部激光，ID 对应 `LidarConfig.toml` 中的表名。
