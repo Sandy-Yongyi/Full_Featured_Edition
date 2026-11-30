@@ -4,6 +4,12 @@
 
 面向项目开发人员、不依赖内部docs/tools/tests的交付指南见 [README_DEVELOPER.md](README_DEVELOPER.md)。使用 `python tools/package_sdk.py --developer --minimal-stub` 生成含该指南及上层所用接口精简声明的开发交付包；包内指南文件名为README.md。
 
+## SDK v0.2.2（2026-11-30）
+
+- 逐帧队列在入队、滑出、TXT 回填和清空时更新非空帧计数。清洗判断和工件状态共用查询结果，避免每轮遍历队列中的坐标。
+- TCP 首次连接和重连后先发完整帧，随后读 PLC 反馈。每轮只发送一帧，移除 9 字节读请求和 `tcp_request_feedback` 配置。PLC 程序需在收到完整帧后返回反馈。
+- `SDK_API_VERSION` 保持 `1`。升级时一并替换 SDK 二进制、类型声明和开放控制代码，保留现场配置和完整轴状态日志。
+
 ## SDK v0.2.1（2026-11-27）
 
 - 在 `ReadDataConfig.toml` 的 `[queue_limits]` 中配置各队列的待处理包数。实时采集队列满时进入故障保护，TXT 回放保留最新的有限帧。

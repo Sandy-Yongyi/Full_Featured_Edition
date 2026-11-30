@@ -2,6 +2,12 @@
 
 本文随开发交付包提供，可独立阅读。底层采集和处理以 `acquisition_sdk` 二进制库交付，项目控制、界面、报文、运动规划及分枪规则提供 Python 源码。SDK版本通过 `acquisition_sdk.__version__` 查询，Python接口版本通过 `acquisition_sdk.SDK_API_VERSION` 查询。
 
+## SDK v0.2.2（2026-11-30）
+
+- 逐帧队列在入队、滑出、TXT 回填和清空时更新非空帧计数。清洗判断和工件状态共用查询结果，避免每轮遍历队列中的坐标。
+- TCP 首次连接和重连后先发完整帧，随后读 PLC 反馈。每轮只发送一帧，移除 9 字节读请求和 `tcp_request_feedback` 配置。PLC 程序需在收到完整帧后返回反馈。
+- `SDK_API_VERSION` 保持 `1`。升级时一并替换 SDK 二进制、类型声明和开放控制代码，保留现场配置和完整轴状态日志。
+
 ## SDK v0.2.1（2026-11-27）
 
 - 在 `ReadDataConfig.toml` 的 `[queue_limits]` 中配置各队列的待处理包数。实时采集队列满时进入故障保护，TXT 回放保留最新的有限帧。
@@ -147,7 +153,7 @@ SDK依然会导入开放的报文、分枪和公共工具，所以 `.pyd` 不是
 | --- | --- | --- |
 | 修改界面、按钮、参数名称和可见项 | `view/qt/`；参数展示 `MachineConfigSchema.py` | 否 |
 | 修改项目启停、队列、控制指令调度 | `control/` | 否 |
-| 修改PLC报文、字段、帧头尾、读请求 | `model/MovingFrameData.py`，同步PLC程序和收发调用 | 否；通用编解码不支持的新类型需SDK方处理 |
+| 修改PLC报文、字段、帧头尾 | `model/MovingFrameData.py`，同步PLC程序和收发调用 | 否；通用编解码不支持的新类型需SDK方处理 |
 | 修改轴顺序、设备布局、运动规划 | `model/motionplan/`，特别是 `MachineAxisMap.py`，同步设备配置 | 否 |
 | 修改完整工件分枪规则 | `model/gun_distributors/GunDistributor.py`及具体分配器 | 否 |
 | 修改公共配置读写/范围校验 | `model/utils/`，参数展示规则同时调整 | 否 |
