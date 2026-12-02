@@ -23,7 +23,7 @@ $qtPython = 'C:\Users\Administrator\AppData\Local\Programs\Python\Python311\pyth
 ```powershell
 & $qtPython -m nuitka `
     --standalone `
-    --enable-plugins=pyqt6 `
+    --enable-plugin=pyside6 `
     --include-package=OpenGL `
     --include-data-dir=model/tomls=model/tomls `
     --nofollow-import-to=wx,wxgl `

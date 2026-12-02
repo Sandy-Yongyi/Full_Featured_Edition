@@ -1,8 +1,13 @@
 # 激光仿形自动喷涂系统
 
-基于 PyQt6 的控制中心，负责激光采集、点云处理、运动规划、PLC 通讯与点云保存。根目录唯一 Python 启动文件为 `main.py`。
+基于 PySide6 的控制中心，负责激光采集、点云处理、运动规划、PLC 通讯与点云保存。根目录唯一 Python 启动文件为 `main.py`。
 
 面向项目开发人员、不依赖内部docs/tools/tests的交付指南见 [README_DEVELOPER.md](README_DEVELOPER.md)。使用 `python tools/package_sdk.py --developer --minimal-stub` 生成含该指南及上层所用接口精简声明的开发交付包；包内指南文件名为README.md。
+
+## SDK v0.2.3（2026-12-02）
+
+- 控制中心迁移到 PySide6，沿用现有布局、主题、设备操作和 OpenGL 点云视图。
+- 依据 `requirements.txt` 更新运行环境。SDK Python 接口版本仍为 `1`。
 
 ## SDK v0.2.2（2026-11-30）
 
@@ -39,7 +44,7 @@
 
 文件哈希清单以ZIP同名的`.manifest.json`保存在内部输出目录，校验时使用，不放入交付ZIP，开发人员无需该文件。
 
-当前环境补充：重新编译成功后的新pyd曾被本机应用控制策略阻止加载，因此默认重编流程尚未获得完整成功验收；脚本会报错，不会输出成功记录。不要停用系统防护绕过。仅开放代码/文档变化且私有实现未变时，可使用下述显式复用方式；此路径已完整验收。
+v0.2.3 已用默认重编流程通过离线验收，包含新编译的 SDK 二进制和 PySide6 部署自检。
 
 若仅更新开放代码/配置/README，且确定私有代码与版本都未变化，可显式执行 `py -3.11 tools/release_sdk.py --reuse-binary`，复用output/sdk-full中的原二进制。私有代码或SDK版本改变时必须使用默认重编路径，禁止复用旧二进制。
 
